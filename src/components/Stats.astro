@@ -1,0 +1,29 @@
+---
+import { stats } from '../data/empresa';
+---
+
+<section class="stats" aria-label="La empresa en números">
+  <div class="container grid">
+    {stats.map((s) => (
+      <div class="item">
+        <div class="value">{s.valor} <span>{s.unidad}</span></div>
+        <div class="detail">{s.detalle}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .item { text-align: center; padding: 32px 12px; border-right: 1px solid var(--line); }
+  .item:last-child { border-right: 0; }
+  .value { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; color: var(--navy); text-transform: uppercase; }
+  .value span { font-size: 0.7em; }
+  .detail { color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .item:nth-child(2) { border-right: 0; }
+    .item:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  }
+</style>

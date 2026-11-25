@@ -1,0 +1,48 @@
+---
+import { empresa, nav } from '../data/empresa';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container grid">
+    <div>
+      <div class="brand">{empresa.nombre}</div>
+      <p>Operador logístico integral con cobertura federal desde {empresa.anioFundacion}.</p>
+    </div>
+    <div>
+      <h3>Secciones</h3>
+      <ul>
+        {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul>
+        <li>{empresa.telefono}</li>
+        <li>{empresa.email}</li>
+        <li>{empresa.direccion}</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Seguinos</h3>
+      <ul>
+        <li><a href={empresa.redes.instagram}>Instagram</a></li>
+        <li><a href={empresa.redes.linkedin}>LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container legal">© {year} {empresa.nombre}. Todos los derechos reservados.</div>
+</footer>
+
+<style>
+  .footer { background: var(--navy); color: #c7d1e4; padding: 56px 0 24px; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 32px; }
+  .brand { color: #fff; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+  h3 { color: #fff; font-size: 0.95rem; margin-bottom: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  p { margin: 0; }
+  a:hover { color: #fff; }
+  .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.82rem; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>

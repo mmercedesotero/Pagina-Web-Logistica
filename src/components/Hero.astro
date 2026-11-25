@@ -1,0 +1,73 @@
+---
+import { empresa, hero } from '../data/empresa';
+const waLink = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(empresa.whatsappTexto)}`;
+---
+
+<section id="inicio" class="hero">
+  <div class="container grid">
+    <div class="copy">
+      <h1>{hero.titulo}</h1>
+      <p>{hero.texto}</p>
+      <div class="actions">
+        <a href={waLink} class="btn btn--primary" target="_blank" rel="noopener">Hablar con un asesor (WhatsApp)</a>
+        <a href="#servicios" class="btn btn--ghost">Conocé nuestros servicios</a>
+      </div>
+    </div>
+
+    <div class="visual" role="img" aria-label="Ilustración de un camión frente a un depósito">
+      <!-- REEMPLAZAR por una foto real del depósito o la flota (ver public/ y <img>) -->
+      <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
+        <rect width="520" height="340" fill="#dfe8f6" />
+        <rect x="0" y="250" width="520" height="90" fill="#c9d3e3" />
+        <rect x="60" y="70" width="400" height="150" fill="#f4f7fc" stroke="#b9c5da" />
+        <rect x="60" y="70" width="400" height="26" fill="#1d4ed8" opacity="0.85" />
+        <g fill="#9fb0cc">
+          <rect x="90" y="130" width="56" height="90" />
+          <rect x="170" y="130" width="56" height="90" />
+          <rect x="250" y="130" width="56" height="90" />
+        </g>
+        <g>
+          <rect x="190" y="205" width="190" height="66" rx="4" fill="#ffffff" stroke="#a9b6cc" />
+          <path d="M380 222h44l20 22v27h-64z" fill="#f1f4fa" stroke="#a9b6cc" />
+          <rect x="398" y="228" width="26" height="16" fill="#9ec0ff" />
+          <circle cx="232" cy="276" r="13" fill="#2a3550" />
+          <circle cx="330" cy="276" r="13" fill="#2a3550" />
+          <circle cx="414" cy="276" r="13" fill="#2a3550" />
+        </g>
+      </svg>
+      <div class="map" aria-hidden="true">
+        <span>Cobertura nacional</span>
+        <svg viewBox="0 0 60 90" width="48" height="72">
+          <path d="M26 4l14 6 6 16-8 10 4 14-10 16 2 14-10 6-6-22-4-26 6-20z" fill="#cfd9ea" stroke="#1d4ed8" stroke-width="1.4" />
+          <circle cx="28" cy="26" r="2.4" fill="#1d4ed8" />
+          <circle cx="34" cy="42" r="2.4" fill="#1d4ed8" />
+          <circle cx="24" cy="60" r="2.4" fill="#1d4ed8" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, #f2f6fd 0%, #ffffff 100%);
+    padding: 72px 0 80px;
+  }
+  .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); text-transform: uppercase; }
+  p { font-size: 1.1rem; color: #374357; margin: 20px 0 28px; max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .visual {
+    position: relative; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 18px 40px rgba(15, 31, 61, 0.16);
+  }
+  .map {
+    position: absolute; right: 14px; bottom: 14px; display: grid; justify-items: center; gap: 4px;
+    background: rgba(255, 255, 255, 0.9); border: 1px solid var(--line); border-radius: 12px;
+    padding: 8px 12px; font-size: 0.72rem; color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 56px; }
+  }
+</style>
