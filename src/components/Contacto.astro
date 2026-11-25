@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { empresa } from '../data/empresa';
+---
+
+<section id="contacto" class="section">
+  <div class="container">
+    <div class="card wrap">
+      <div class="info">
+        <h2>¿Querés optimizar tu operación hoy?</h2>
+        <p>Contanos qué necesitás mover y te respondemos en menos de 24 horas hábiles.</p>
+        <ul>
+          <li><Icon name="phone" size={20} /> {empresa.telefono}</li>
+          <li><Icon name="mail" size={20} /> {empresa.email}</li>
+          <li><Icon name="pin" size={20} /> {empresa.direccion}</li>
+          <li><Icon name="clock" size={20} /> {empresa.horario}</li>
+        </ul>
+      </div>
+
+      <!-- Netlify Forms: los mensajes llegan al panel de Netlify y por mail -->
+      <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form">
+        <input type="hidden" name="form-name" value="contacto" />
+        <p class="hp"><label>No completar: <input name="bot-field" /></label></p>
+
+        <label>Nombre<input type="text" name="nombre" required autocomplete="name" /></label>
+        <label>Empresa<input type="text" name="empresa" autocomplete="organization" /></label>
+        <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+        <label>Teléfono<input type="tel" name="telefono" autocomplete="tel" /></label>
+        <label>Origen<input type="text" name="origen" /></label>
+        <label>Destino<input type="text" name="destino" /></label>
+        <label class="full">Detalle de la carga<textarea name="detalle" rows="4"></textarea></label>
+        <button class="btn btn--primary full" type="submit">Enviar consulta</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; padding: 40px; }
+  h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); text-transform: none; }
+  p { color: var(--muted); margin: 12px 0 22px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  li { display: flex; align-items: center; gap: 10px; color: var(--text); }
+  li :global(svg) { color: var(--blue); flex: none; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+  .full { grid-column: 1 / -1; }
+  input, textarea {
+    font: inherit; padding: 11px 12px; border: 1px solid #cfd7e4; border-radius: 10px; background: #fff;
+  }
+  input:focus, textarea:focus { outline: 3px solid #bcd0ff; border-color: var(--blue); }
+  .hp { display: none; }
+  button { justify-content: center; }
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; padding: 24px; }
+    .form { grid-template-columns: 1fr; }
+  }
+</style>

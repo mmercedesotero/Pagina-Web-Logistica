@@ -1,0 +1,31 @@
+---
+import { historia } from '../data/empresa';
+---
+
+<section id="historia" class="section">
+  <div class="container grid">
+    <div>
+      <span class="eyebrow">Quiénes somos</span>
+      <h2>{historia.titulo}</h2>
+      <p>{historia.texto}</p>
+    </div>
+    <figure>
+      <!-- REEMPLAZAR por foto histórica (camión antiguo) y foto actual de la flota -->
+      <div class="photos">
+        <div class="placeholder">Foto histórica<br />(primeros camiones)</div>
+        <div class="placeholder">Foto actual<br />(flota y depósito)</div>
+      </div>
+      <figcaption>{historia.pie}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  p { color: #374357; margin: 18px 0 0; font-size: 1.05rem; }
+  figure { margin: 0; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .placeholder { min-height: 230px; }
+  figcaption { text-align: center; margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 32px; } }
+</style>

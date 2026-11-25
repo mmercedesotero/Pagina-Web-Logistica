@@ -1,0 +1,59 @@
+---
+import { flota, cobertura } from '../data/empresa';
+const total = flota.reduce((a, f) => a + f.cantidad, 0);
+---
+
+<section id="flota" class="section">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">Flota y cobertura</span>
+      <h2>Llegamos a todo el país</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card box">
+        <h3>Nuestra flota <small>({total} unidades)</small></h3>
+        <ul class="fleet">
+          {flota.map((f) => (
+            <li>
+              <div>
+                <strong>{f.tipo}</strong>
+                <span>{f.detalle}</span>
+              </div>
+              <b>{f.cantidad}</b>
+            </li>
+          ))}
+        </ul>
+        <div class="placeholder photo">Foto de la flota</div>
+      </div>
+
+      <div class="card box">
+        <h3>Zonas y tiempos de entrega</h3>
+        <ul class="zones">
+          {cobertura.map((c) => (
+            <li><span>{c.zona}</span><b>{c.tiempo}</b></li>
+          ))}
+        </ul>
+        <p class="note">Tiempos estimados desde Buenos Aires. Consultanos por rutas especiales.</p>
+        <div class="placeholder photo">Mapa de rutas y sucursales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { text-align: center; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .box { padding: 28px; }
+  h3 { font-size: 1.15rem; margin-bottom: 16px; }
+  h3 small { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  li:last-child { border-bottom: 0; }
+  .fleet strong { display: block; color: var(--navy); }
+  .fleet span { color: var(--muted); font-size: 0.88rem; }
+  b { color: var(--blue); font-size: 1.05rem; white-space: nowrap; }
+  .note { color: var(--muted); font-size: 0.85rem; margin: 10px 0 0; }
+  .photo { margin-top: 18px; min-height: 120px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

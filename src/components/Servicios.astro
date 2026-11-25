@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { servicios } from '../data/empresa';
+---
+
+<section id="servicios" class="section section--alt">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">Qué hacemos</span>
+      <h2>Servicios y soluciones</h2>
+    </div>
+    <div class="grid">
+      {servicios.map((s) => (
+        <article class="card item">
+          <div class="icon"><Icon name={s.icono as any} size={26} /></div>
+          <h3>{s.titulo}</h3>
+          <p>{s.texto}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { text-align: center; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .item { padding: 28px; transition: transform 0.2s, box-shadow 0.2s; }
+  .item:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 31, 61, 0.1); }
+  .icon {
+    width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--blue-soft); color: var(--blue); margin-bottom: 18px;
+  }
+  h3 { font-size: 1.12rem; margin-bottom: 8px; }
+  p { margin: 0; color: var(--muted); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

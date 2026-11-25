@@ -1,0 +1,39 @@
+---
+import { hitos } from '../data/empresa';
+---
+
+<section id="trayectoria" class="section section--alt">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">Trayectoria</span>
+      <h2>Una historia que sigue en movimiento</h2>
+    </div>
+    <ol class="timeline">
+      {hitos.map((h) => (
+        <li>
+          <span class="dot" aria-hidden="true"></span>
+          <div class="year">{h.anio}</div>
+          <h3>{h.titulo}</h3>
+          <p>{h.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .head { text-align: center; margin-bottom: 48px; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+  .timeline::before { content: ''; position: absolute; top: 7px; left: 4%; right: 4%; height: 2px; background: #c5cedd; }
+  li { position: relative; text-align: center; padding-top: 28px; }
+  .dot { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; border-radius: 50%; background: var(--blue); border: 4px solid var(--bg); box-sizing: content-box; margin-top: -4px; }
+  .year { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+  h3 { font-size: 1rem; color: var(--blue); margin: 2px 0 8px; }
+  p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  @media (max-width: 860px) {
+    .timeline { grid-template-columns: 1fr; gap: 28px; }
+    .timeline::before { display: none; }
+    li { padding-top: 0; padding-left: 36px; text-align: left; }
+    .dot { left: 0; transform: none; top: 8px; margin-top: 0; }
+  }
+</style>
