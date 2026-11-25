@@ -14,7 +14,7 @@ const waLink = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(empr
       {nav.map((i) => <a href={i.href}>{i.label}</a>)}
     </nav>
 
-    <a href={waLink} class="btn btn--primary cta" target="_blank" rel="noopener">Contactar asesor</a>
+    <a href={waLink} class="btn btn--primary btn--sm cta" target="_blank" rel="noopener">Contactar asesor</a>
 
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <span></span><span></span><span></span>
@@ -37,8 +37,8 @@ const waLink = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(empr
     width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
     background: var(--navy); color: #fff; font-size: 0.85rem; letter-spacing: 0.04em;
   }
-  .name { text-transform: uppercase; letter-spacing: 0.02em; }
-  .links { display: flex; gap: 26px; font-size: 0.95rem; color: var(--muted); }
+  .name { font-family: var(--font-head); font-weight: 800; letter-spacing: -0.01em; font-size: 1.05rem; }
+  .links { display: flex; gap: 28px; font-size: 0.93rem; font-weight: 500; color: #4a566b; }
   .links a { padding: 6px 0; transition: color 0.15s; }
   .links a:hover { color: var(--blue); }
   .burger { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
