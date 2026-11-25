@@ -87,12 +87,8 @@ export const empleo = {
     'Obra social y ART',
     'Buen clima de trabajo',
   ],
-  // Poner la lista vacía [] si no hay búsquedas abiertas
-  puestos: [
-    { titulo: 'Chofer de larga distancia', lugar: 'Buenos Aires', tipo: 'Tiempo completo' },
-    { titulo: 'Operario/a de depósito', lugar: 'Buenos Aires', tipo: 'Tiempo completo' },
-    { titulo: 'Administrativo/a logístico/a', lugar: 'Córdoba', tipo: 'Tiempo completo' },
-  ],
+  // Áreas generales (no son búsquedas puntuales, así no hay que actualizarlas)
+  areas: ['Choferes', 'Depósito y operaciones', 'Administración y atención al cliente'],
 };
 
 export const cobertura = [

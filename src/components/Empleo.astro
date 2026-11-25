@@ -21,19 +21,11 @@ import { empleo } from '../data/empresa';
         </div>
 
         <div class="card box">
-          <h3>Búsquedas abiertas</h3>
-          {empleo.puestos.length > 0 ? (
-            <ul class="jobs">
-              {empleo.puestos.map((p) => (
-                <li>
-                  <strong>{p.titulo}</strong>
-                  <span>{p.lugar} · {p.tipo}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p class="empty">Por el momento no hay búsquedas abiertas, pero podés dejarnos tu CV igual.</p>
-          )}
+          <h3>Áreas donde buscamos gente</h3>
+          <ul class="perks">
+            {empleo.areas.map((a) => <li><span class="check"><Icon name="check" size={16} /></span>{a}</li>)}
+          </ul>
+          <p class="note">Siempre estamos conociendo gente nueva: dejanos tu CV y te tenemos en cuenta.</p>
         </div>
       </div>
 
@@ -54,13 +46,7 @@ import { empleo } from '../data/empresa';
         <label>Email<input type="email" name="email" required autocomplete="email" /></label>
         <label>Teléfono<input type="tel" name="telefono" autocomplete="tel" /></label>
         <label>Localidad<input type="text" name="localidad" /></label>
-        <label class="full">
-          Puesto de interés
-          <select name="puesto">
-            <option value="">Postulación general</option>
-            {empleo.puestos.map((p) => <option value={p.titulo}>{p.titulo}</option>)}
-          </select>
-        </label>
+        <label class="full">Área o puesto de interés<input type="text" name="puesto" placeholder="Ej: chofer, depósito, administración" /></label>
         <label class="full">Adjuntá tu CV (PDF o Word)<input type="file" name="cv" accept=".pdf,.doc,.docx" /></label>
         <label class="full">Mensaje (opcional)<textarea name="mensaje" rows="3"></textarea></label>
         <button class="btn btn--primary full" type="submit">Enviar postulación <span class="arrow"><Icon name="arrow" size={18} /></span></button>
@@ -83,10 +69,7 @@ import { empleo } from '../data/empresa';
     flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
     background: var(--blue-soft); color: var(--blue);
   }
-  .jobs li { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .jobs li:last-child { border-bottom: 0; }
-  .jobs strong { color: var(--navy); }
-  .jobs span, .empty { color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .note { color: var(--muted); font-size: 0.9rem; margin: 16px 0 0; }
   .form { padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   label { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--navy); }
   .full { grid-column: 1 / -1; }
