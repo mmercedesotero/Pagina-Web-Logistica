@@ -22,6 +22,7 @@ export const nav = [
   { label: 'Servicios', href: '#servicios' },
   { label: 'Flota y cobertura', href: '#flota' },
   { label: 'Trayectoria', href: '#trayectoria' },
+  { label: 'Empleo', href: '#empleo' },
 ];
 
 export const hero = {
@@ -75,6 +76,24 @@ export const flota = [
   { tipo: 'Semirremolques', cantidad: 45, detalle: 'Larga distancia' },
   { tipo: 'Refrigerados', cantidad: 10, detalle: 'Cadena de frío' },
 ];
+
+export const empleo = {
+  titulo: 'Trabajá con nosotros',
+  texto:
+    'Somos un equipo de más de 300 personas y seguimos creciendo. Si querés formar parte de una empresa con historia, dejanos tu postulación.',
+  beneficios: [
+    'Estabilidad y crecimiento dentro de la empresa',
+    'Capacitación continua',
+    'Obra social y ART',
+    'Buen clima de trabajo',
+  ],
+  // Poner la lista vacía [] si no hay búsquedas abiertas
+  puestos: [
+    { titulo: 'Chofer de larga distancia', lugar: 'Buenos Aires', tipo: 'Tiempo completo' },
+    { titulo: 'Operario/a de depósito', lugar: 'Buenos Aires', tipo: 'Tiempo completo' },
+    { titulo: 'Administrativo/a logístico/a', lugar: 'Córdoba', tipo: 'Tiempo completo' },
+  ],
+};
 
 export const cobertura = [
   { zona: 'AMBA', tiempo: '24 h' },
